@@ -1,21 +1,18 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4338a8">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
 <title>Mis Cuentas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0}
 [hidden]{display:none!important}
 /* Diseño: una columna tipo libreta; saldo arriba, anotar al centro, detalle abajo */
-:root{--bg:#f3f4f8;--panel:#fff;--fg:#1d2140;--muted:#5d6280;--line:#dcdeea;--accent:#4338a8;--on-accent:#fff;--in:#14735a;--out:#b0315a;
---c0:#4338a8;--c1:#1f7a8c;--c2:#b0315a;--c3:#9a6512;--c4:#6b7f1e;
---display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142a;--panel:#1b1e3a;--fg:#eceefa;--muted:#a6aac8;--line:#30345a;--accent:#a9a0ff;--on-accent:#16143a;--in:#5fd0ac;--out:#ff8fb0;--c0:#a9a0ff;--c1:#62c4d8;--c2:#ff8fb0;--c3:#e8b35a;--c4:#b4cc58;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12142a;--panel:#1b1e3a;--fg:#eceefa;--muted:#a6aac8;--line:#30345a;--accent:#a9a0ff;--on-accent:#16143a;--in:#5fd0ac;--out:#ff8fb0;--c0:#a9a0ff;--c1:#62c4d8;--c2:#ff8fb0;--c3:#e8b35a;--c4:#b4cc58;color-scheme:dark}
+:root{color-scheme:dark;--bg:#000;--panel:#111;--fg:#fff;--muted:#9e9e9e;--line:#2b2b2b;--accent:#fff;--on-accent:#000;--in:#fff;--out:#fff;--c0:#fff;--c1:#fff;--c2:#fff;--c3:#fff;--c4:#fff;
+--display:'Playfair Display',Georgia,serif;--body:'Jost',system-ui,sans-serif}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:16px/1.45 var(--body)}
 main{max-width:640px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
@@ -55,6 +52,20 @@ li>.link{justify-self:start}
 .acts{display:flex;gap:16px;flex-wrap:wrap}
 #status{border:1px solid var(--out);border-radius:10px;padding:10px 12px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:9px;width:max-content;max-width:90%}
+/* blanco y negro minimalista */
+body{font-weight:300}
+h1{font-size:2rem;font-weight:400}
+h2{font-size:1.25rem;font-weight:400}
+h1,h2,.big{font-variant-numeric:lining-nums}
+.big{font-weight:400;font-size:2.7rem}
+.panel{border-radius:10px;padding:18px 14px}
+button,input,select{border-radius:8px}
+button{font-weight:400;background:transparent;border-color:#666}
+button.primary{font-weight:500;border-color:#fff}
+input,select{background:#000;border-color:#444}
+#toast{font-weight:400}
+li strong{font-weight:400}
+.bar{height:2px}
 </style></head><body>
 
 <main>
@@ -303,7 +314,7 @@ function buildPdf(r){
   doc.setFontSize(18);doc.text('Mis Cuentas',14,y);doc.setFontSize(11);doc.text(r.periodo,14,y+=7);y+=3;
   const cell=v=>typeof v==='number'?money(v):v;
   const table=(title,head,body)=>{if(y>255){doc.addPage();y=12}doc.setFontSize(13);doc.text(title,14,y+=9);
-    doc.autoTable({startY:y+3,head:[head],body:body.length?body.map(a=>a.map(cell)):[[{content:'Sin registros',colSpan:head.length}]],headStyles:{fillColor:[67,56,168]},styles:{fontSize:9,overflow:'linebreak'}});y=doc.lastAutoTable.finalY};
+    doc.autoTable({startY:y+3,head:[head],body:body.length?body.map(a=>a.map(cell)):[[{content:'Sin registros',colSpan:head.length}]],headStyles:{fillColor:[0,0,0],textColor:[255,255,255]},styles:{fontSize:9,overflow:'linebreak'}});y=doc.lastAutoTable.finalY};
   table('Resumen',['Concepto','Monto'],r.resumen);
   table('Egresos por categoría',['Categoría','Monto'],r.cats);
   table('Movimientos',H.det,r.det);
